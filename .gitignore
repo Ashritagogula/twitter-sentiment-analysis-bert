@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Data files
+data/processed/*.csv
+data/raw/
+
+# Model artifacts
+model_output/
+
+# Results
+results/
+
+# Hugging Face cache
+.cache/
