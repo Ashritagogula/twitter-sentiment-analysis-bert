@@ -36,25 +36,33 @@ The model is served through a FastAPI backend, a Streamlit UI, and the entire sy
 
 ### Project Structure
 twitter-sentiment-analysis-bert/
-```css
+```graphql
+twitter-sentiment-analysis-bert/
 │
-├── data/
-│   ├── raw/
-│   └── processed/
-├── model_output/
-├── results/
 ├── scripts/
-│   ├── preprocess.py
-│   ├── train.py
-│   └── batch_predict.py
+│   ├── preprocess.py        # Dataset loading and preprocessing
+│   └── train.py             # BERT model training script
+│
 ├── src/
-│   ├── api.py
-│   └── ui.py
-├── Dockerfile.api
-├── Dockerfile.ui
-├── docker-compose.yml
-├── .env.example
-└── README.md
+│   ├── api.py               # FastAPI application (health & predict endpoints)
+│   └── ui.py                # Streamlit UI for sentiment analysis
+│
+├── model_output/
+│   ├── config.json          # Trained model configuration
+│   ├── model.safetensors    # Fine-tuned BERT model weights
+│   └── tokenizer.json       # Tokenizer files
+│
+├── requirements.api.txt     # API dependencies
+├── requirements.ui.txt      # UI dependencies
+│
+├── Dockerfile.api            # Dockerfile for FastAPI service
+├── Dockerfile.ui             # Dockerfile for Streamlit UI
+├── docker-compose.yml        # Multi-container setup (API + UI)
+│
+├── .env.example              # Environment variable template
+├── .gitignore
+├── README.md
+
 ```
 
 ## How to Run
