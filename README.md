@@ -131,6 +131,17 @@ python scripts/batch_predict.py \
 
 ```
 
+By default the script reads the first matching text column from common social
+export names: `text`, `tweet`, `tweet_text`, `full_text`, `content`, `message`,
+or `body`. To use a specific CSV column:
+
+```bash
+python scripts/batch_predict.py \
+  --input-file data/unseen/predict_data.csv \
+  --output-file results/predictions.csv \
+  --text-column full_text
+```
+
 ## Model Training Output
 
 - model_output/ – fine-tuned BERT model artifacts
